@@ -1,15 +1,15 @@
 
 server:
-  port: 9001
+  port: 9005
   shutdown: graceful
 
 spring:
   application:
-    name: donation-service
+    name: delivery-service
   lifecycle:
     timeout-per-shutdown-phase: 15s
   datasource:
-    url: jdbc:postgresql://localhost:5432/donation
+    url: jdbc:postgresql://localhost:5432/delivery
     username: user
     password: password
   rabbitmq:
@@ -17,15 +17,21 @@ spring:
     port: 5672
     username: user
     password: password
+  cloud:
+    function:
+      definition: deliveryRequested
+    stream:
+      output-bindings: notificationRequested
+      bindings:
+        deliveryRequested-in-0:
+          destination: delivery-requested
+          group: delivery-service
+        notificationRequested-out-0:
+          destination: notification-requested
+
   mvc:
     problemdetails:
       enabled: true
-  cloud:
-    stream:
-      output-bindings: offerClaimed
-      bindings:
-        offerClaimed-out-0:
-          destination: offer-claimed
   security:
     oauth2:
       resourceserver:

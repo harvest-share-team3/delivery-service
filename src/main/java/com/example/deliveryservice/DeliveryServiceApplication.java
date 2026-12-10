@@ -1,13 +1,13 @@
-package com.example.donationservice;
+package com.example.deliveryservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class DonationServiceApplication {
+public class DeliveryServiceApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(DonationServiceApplication.class, args);
+		SpringApplication.run(DeliveryServiceApplication.class, args);
 	}
 
 }

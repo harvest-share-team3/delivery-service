@@ -1,5 +1,5 @@
 
-package com.example.donationservice.config;
+package com.example.deliveryservice.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,8 +22,8 @@ public class SecurityConfig {
         return http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/actuator/health/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/offers").hasRole("donor")
-                        .requestMatchers(HttpMethod.POST, "/offers/*/claim").hasRole("volunteer")
+                        .requestMatchers(HttpMethod.POST, "/deliveries/*/complete")
+                        .authenticated()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 ->
                         oauth2.jwt(Customizer.withDefaults()))
