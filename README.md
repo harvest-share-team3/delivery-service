@@ -1,2 +1,2 @@
-# donation-service
-Food donation management and claiming
+# delivery-service
+Service for delivery and tracking
